@@ -16,6 +16,12 @@ main() {
   echo "[notes_native_app] Working directory: $(pwd)"
   echo "[notes_native_app] Bash version: ${BASH_VERSION:-unknown}"
 
+  # If arguments are provided, run them as the main process.
+  if [ "$#" -gt 0 ]; then
+    echo "[notes_native_app] Executing provided command: $*"
+    exec "$@"
+  fi
+
   # Placeholder for future application start logic
   # Example for Node-based start:
   # if [ -f package.json ]; then
@@ -25,8 +31,10 @@ main() {
   #   exec npm start
   # fi
 
-  # For now, do nothing and let CMD keep the container alive.
-  echo "[notes_native_app] No application code yet. Container is healthy and awaiting implementation."
+  # No application code yet: keep container alive for inspection.
+  echo "[notes_native_app] No application command provided. Keeping container alive."
+  echo "[notes_native_app] To run your app, override CMD or add start logic here."
+  exec tail -f /dev/null
 }
 
 main "$@"

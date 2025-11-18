@@ -24,8 +24,8 @@ ENV NODE_ENV=production
 # Expose a default port in case the app later provides a dev server
 EXPOSE 3000
 
-# Use a shell form entrypoint to allow simple echo/logging without syntax errors
+# Use exec-form entrypoint to avoid shell wrapping
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 
-# Provide a default no-op command so the container stays alive and logs guidance
-CMD ["sh", "-lc", "echo 'notes_native_app container started. Add your app start command to entrypoint.sh or override CMD.' && tail -f /dev/null"]
+# Default: no arguments; entrypoint will keep container alive with guidance logs
+CMD []
