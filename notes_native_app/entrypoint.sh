@@ -4,14 +4,13 @@ set -euo pipefail
 
 # PUBLIC_INTERFACE
 main() {
-  /** Entry point for the notes_native_app container.
-   *  - Validates runtime basics (bash availability, working dir).
-   *  - Emits guidance logs until the app is implemented.
-   *  - Can be extended later to build/start the native application.
-   *
-   *  This script is intentionally minimal to ensure Docker builds
-   *  and starts without bash syntax errors.
-   */
+  # Entry point for the notes_native_app container.
+  # - Validates runtime basics (bash availability, working dir).
+  # - Emits guidance logs until the app is implemented.
+  # - Can be extended later to build/start the native application.
+  #
+  # This script is intentionally minimal to ensure Docker builds
+  # and starts without bash syntax errors.
 
   echo "[notes_native_app] EntryPoint: starting container..."
   echo "[notes_native_app] Working directory: $(pwd)"
