@@ -3,6 +3,12 @@
 set -euo pipefail
 
 # PUBLIC_INTERFACE
+# entrypoint.sh
+# This is the container entrypoint for notes_native_app.
+# It validates basic environment info, executes any provided CMD/args as PID 1,
+# and if no args are supplied, keeps the container alive for inspection.
+# The script avoids shell wrapping and heredocs to prevent "unexpected end of file" errors.
+
 main() {
   # Entry point for the notes_native_app container.
   # - Validates runtime basics (bash availability, working dir).
@@ -38,3 +44,4 @@ main() {
 }
 
 main "$@"
+

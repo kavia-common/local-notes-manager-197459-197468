@@ -6,11 +6,8 @@ FROM node:18-bullseye AS base
 # Set working directory
 WORKDIR /app
 
-# Install a minimal set of dependencies (none for now; placeholder to demonstrate valid RUN syntax)
-# Using a single line RUN to avoid bash line continuation pitfalls.
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    ca-certificates \
- && rm -rf /var/lib/apt/lists/*
+# Install a minimal set of dependencies with a single-line RUN to avoid line continuation pitfalls.
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
 
 # Copy application files (none yet except entrypoint)
 COPY ./entrypoint.sh /usr/local/bin/entrypoint.sh
